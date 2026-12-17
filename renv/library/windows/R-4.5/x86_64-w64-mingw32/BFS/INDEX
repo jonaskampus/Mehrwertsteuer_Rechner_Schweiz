@@ -1,0 +1,32 @@
+bfs_clear_cache         Clear the BFS cache
+bfs_download_asset      Download a BFS file
+bfs_download_geodata    Download geodata from the Swiss geo-portal
+bfs_get_asset_metadata
+                        Get the metadata of a BFS file
+bfs_get_base_maps       Get the Swiss base maps
+bfs_get_catalog_data    Search the BFS data catalog
+bfs_get_catalog_geodata
+                        Get the geodata catalog of the Swiss
+                        Confederation
+bfs_get_catalog_tables
+                        Search the BFS tables catalog
+bfs_get_data            Get a BFS dataset
+bfs_get_data_comments   Get the comments of a BFS dataset
+bfs_get_metadata        Get the variables of a BFS dataset
+bfs_get_sse_data        Get data from the Swiss Stats Explorer
+                        (deprecated)
+bfs_get_sse_metadata    Get the codelists of a Swiss Stats Explorer
+                        dataset (deprecated)
+bfs_sse_data            Get data from the Swiss Stats Explorer
+bfs_sse_datasets        List the datasets of the Swiss Stats Explorer
+bfs_sse_dimensions      Get the dimensions of a Swiss Stats Explorer
+                        dataset
+register_bzn            Swiss official commune register: districts
+register_dic            Swiss official commune register: dictionary
+register_gde            Swiss official commune register: communes
+register_gde_other      Swiss official commune register: areas without
+                        a commune
+register_kt             Swiss official commune register: cantons
+register_kt_seeanteile
+                        Swiss official commune register: cantonal
+                        shares of lakes

@@ -1,0 +1,33 @@
+Package: BFS
+Type: Package
+Title: Get Data from the Swiss Federal Statistical Office
+Version: 0.8.0
+Authors@R: c(person(given = "Felix", family = "Luginbuhl", role = c("aut", "cre", "cph"), email = "felix.luginbuhl@protonmail.ch",  comment = c(ORCID = "0009-0008-6625-2899")), person(given = "Marius", family = "Hodel", role = "ctb", comment = c(ORCID = "0000-0001-8789-506X")), person(given = "Janosch", family = "Brenzel-Weiss", role = "ctb"), person(given = "Joao", family = "Martins", role = "ctb"), person(given = "Philipp",  family = "Baumann", role = "ctb", email = "baumann-philipp@protonmail.com",  comment = c(ORCID = "0000-0002-3194-8975")))
+Maintainer: Felix Luginbuhl <felix.luginbuhl@protonmail.ch>
+Description: Search and download data from the Swiss Federal Statistical Office (BFS) APIs <https://www.bfs.admin.ch/>.
+License: GPL (>= 3)
+Depends: R (>= 4.0.0)
+Imports: pxweb, httr2 (>= 1.0.0), xml2, rvest, tibble, magrittr (>= 2.0.0),
+    janitor, purrr (>= 1.0.0), dplyr, curl, zip, fs, tools, lifecycle, rlang
+    (>= 1.0.0), tidyr
+Suggests: knitr, rmarkdown, testthat (>= 3.1.7), rstac, sf
+Encoding: UTF-8
+RoxygenNote: 7.3.3
+URL: https://felixluginbuhl.com/BFS/, https://github.com/lgnbhl/BFS/
+BugReports: https://github.com/lgnbhl/BFS/issues
+Config/testthat/edition: 3
+LazyData: true
+VignetteBuilder: knitr
+NeedsCompilation: no
+Packaged: 2026-10-20 17:12:57 UTC; felix
+Author: Felix Luginbuhl [aut, cre, cph] (ORCID: <https://orcid.org/0009-0008-6625-2899>), Marius Hodel [ctb] (ORCID: <https://orcid.org/0000-0001-8789-506X>), Janosch Brenzel-Weiss [ctb], Joao Martins [ctb], Philipp Baumann [ctb] (ORCID: <https://orcid.org/0000-0002-3194-8975>)
+Repository: RSPM
+Date/Publication: 2026-10-20 17:30:02 UTC
+Built: R 4.5.0; ; 2026-10-21 04:20:38 UTC; windows
+RemoteType: standard
+RemoteRef: BFS
+RemotePkgRef: BFS
+RemoteRepos: https://packagemanager.posit.co/cran/latest
+RemoteReposName: CRAN
+RemotePkgPlatform: x86_64-w64-mingw32
+RemoteSha: 0.8.0

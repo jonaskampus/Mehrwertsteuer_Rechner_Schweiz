@@ -1,0 +1,38 @@
+Package: selectr
+Type: Package
+Title: Translate CSS Selectors to XPath Expressions
+Version: 0.8-1
+Authors@R: c(person("Simon", "Potter",
+                    role = c("aut", "trl", "cre"),
+                    email = "simon@sjp.co.nz"),
+             person("Simon", "Sapin", role = "aut"),
+             person("Ian", "Bicking", role = "aut"))
+License: BSD_3_clause + file LICENCE
+Encoding: UTF-8
+Depends: R (>= 3.6)
+Suggests: testthat (>= 3.0.0), XML, xml2
+Config/testthat/edition: 3
+URL: https://sjp.co.nz/projects/selectr/
+BugReports: https://github.com/sjp/selectr/issues
+Language: en-GB
+Description: Translates a CSS selector into an equivalent XPath
+  expression. This allows us to use CSS selectors when working with
+  the 'XML' and 'xml2' packages, which can only evaluate XPath
+  expressions. Also provided are convenience functions for querying
+  XML and HTML documents with CSS selectors. This package was
+  originally a port of the Python package 'cssselect'
+  (<https://cssselect.readthedocs.io/>).
+NeedsCompilation: no
+Packaged: 2026-11-26 21:32:30 UTC; vscode
+Author: Simon Potter [aut, trl, cre],
+  Simon Sapin [aut],
+  Ian Bicking [aut]
+Maintainer: Simon Potter <simon@sjp.co.nz>
+Repository: RSPM
+Date/Publication: 2026-11-26 23:40:02 UTC
+Built: R 4.5.0; ; 2026-11-27 04:38:41 UTC; windows
+RemoteType: standard
+RemotePkgRef: selectr
+RemoteRef: selectr
+RemoteRepos: https://packagemanager.posit.co/cran/latest
+RemoteSha.Version: 0.8-1

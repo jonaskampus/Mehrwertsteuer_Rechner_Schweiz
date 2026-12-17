@@ -1,0 +1,41 @@
+Package: rvest
+Title: Easily Harvest (Scrape) Web Pages
+Version: 1.1.0
+Authors@R: c(
+    person("Hadley", "Wickham", , "hadley@posit.co", role = c("aut", "cre")),
+    person("Posit Software, PBC", role = c("cph", "fnd"),
+           comment = c(ROR = "03wc8by49"))
+  )
+Description: Wraps the 'xml2' package to make it easy to
+    download, then manipulate, HTML and XML. Also supports interacting
+    with forms and scraping dynamic pages with a live browser.
+License: MIT + file LICENSE
+URL: https://rvest.tidyverse.org/, https://github.com/tidyverse/rvest
+BugReports: https://github.com/tidyverse/rvest/issues
+Depends: R (>= 4.1)
+Imports: cli, glue, lifecycle (>= 1.0.3), R6, rlang (>= 1.1.0),
+        selectr, tibble, xml2 (>= 1.4.0)
+Suggests: chromote (>= 0.5.0), covr, httr (>= 0.5), httr2, jsonlite,
+        knitr, later, promises, purrr, readr, repurrrsive, rmarkdown,
+        spelling, stringi (>= 0.3.1), testthat (>= 3.0.2), tidyr,
+        webfakes
+VignetteBuilder: knitr
+Config/Needs/website: tidyverse/tidytemplate
+Config/roxygen2/version: 8.1.1
+Config/testthat/edition: 3
+Config/testthat/parallel: true
+Encoding: UTF-8
+Language: en-US
+NeedsCompilation: no
+Packaged: 2026-12-14 14:43:22 UTC; hadleywickham
+Author: Hadley Wickham [aut, cre],
+  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)
+Maintainer: Hadley Wickham <hadley@posit.co>
+Repository: RSPM
+Date/Publication: 2026-12-15 07:20:02 UTC
+Built: R 4.5.0; ; 2026-12-16 03:52:19 UTC; windows
+RemoteType: standard
+RemotePkgRef: rvest
+RemoteRef: rvest
+RemoteRepos: https://packagemanager.posit.co/cran/latest
+RemoteSha.Version: 1.1.0

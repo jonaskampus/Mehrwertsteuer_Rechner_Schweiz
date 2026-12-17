@@ -1,0 +1,25 @@
+api_catalogue           Defunct functions
+assert_query_can_be_split_to_batches
+                        Assert that a given pxweb query can be split
+pxweb-package           Interface to PX-WEB APIs from R
+pxweb_advanced_get      Do a GET call to PXWEB API for advanced users
+pxweb_audit_api_catalogue_config
+                        Audit PXWEB API catalogue config endpoints
+pxweb_cite              Cite a PXWEB data object
+pxweb_codelists         List PXWEB API v2 codelists in metadata.
+pxweb_get               Do a GET call to PXWEB API
+pxweb_get_data          Do a GET call to PXWEB API and return a
+                        data.frame
+pxweb_interactive       Find and download data interactively from a
+                        PXWEB API
+pxweb_parse_response    Parse the response from a PXWEB API (advanced)
+pxweb_query_as_json     Convert a 'pxweb_query' object to a 'json'
+                        string
+pxweb_query_as_rcode    Print a 'pxweb_query' object as R code
+pxweb_query_helpers     PXWEB API v2 query helpers
+pxweb_search            Search PXWEB API tables
+pxweb_selection         Create a PXWEB query selection
+pxweb_test_api          Test a full or a part of a PXWEB api.
+pxweb_validate_query_with_metadata
+                        Validate a 'pxweb_query' with a
+                        'pxweb_metadata' object
