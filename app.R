@@ -11,7 +11,7 @@
 
 #setwd(dirname(rstudioapi::getSourceEditorContext()$path))
 
-source("Änderung Mehrwertsteuer.R")
+source("Aenderung Mehrwertsteuer.R")
 
 szenario_auswahl <- "Finanzierung Armee (Bundesrat)"
 
