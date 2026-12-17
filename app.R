@@ -3,11 +3,11 @@
 # options(scipen=999)
 # gc(verbose = T)
 
-#Installing packages and loading them
-packages <- c("shiny", "bslib", "BFS", "tidyverse", "readxl", "ggiraph")
-to_install <- packages[!(packages %in% installed.packages()[,"Package"])]
-if(length(to_install) > 0) install.packages(to_install)
-for (i in packages){library(i, character.only = TRUE)}
+# #Installing packages and loading them
+# packages <- c("shiny", "bslib", "BFS", "tidyverse", "readxl", "ggiraph")
+# to_install <- packages[!(packages %in% installed.packages()[,"Package"])]
+# if(length(to_install) > 0) install.packages(to_install)
+# for (i in packages){library(i, character.only = TRUE)}
 
 #setwd(dirname(rstudioapi::getSourceEditorContext()$path))
 
@@ -255,17 +255,19 @@ server <- function(input, output, session) {
     uebersicht_df_selected <- uebersicht_df_selected %>% 
       distinct(name, .keep_all = TRUE)
     
+    if (grepl("Einkommensklasse", input$kategorie)) {
+      uebersicht_df_selected <- uebersicht_df_selected %>%
+        mutate(name = sub("(*UCP)^.*?([0-9]+(?:\\s[0-9]+)*(?:\\s*[-\\x{2013}\\x{2014}]\\s*[0-9]+(?:\\s[0-9]+)*)?)$",
+                          "\\1", name, perl = TRUE))
+    } else{
+      uebersicht_df_selected <- uebersicht_df_selected %>%
+        mutate(name = sub("Paarhaushalte |Paare mit Kindern |Paare mit |Paare |Alleinstehende ", "", name, perl = TRUE),
+               name = sub("Kindern", "Kinder", name))
+    }
+    
     if (plot_typ == "standard") {
       
-      if (grepl("Einkommensklasse", input$kategorie)) {
-        uebersicht_df_selected <- uebersicht_df_selected %>%
-          mutate(name = sub("(*UCP)^.*?([0-9]+(?:\\s[0-9]+)*(?:\\s*[-\\x{2013}\\x{2014}]\\s*[0-9]+(?:\\s[0-9]+)*)?)$",
-                            "\\1", name, perl = TRUE))
-      } else{
-        uebersicht_df_selected <- uebersicht_df_selected %>%
-          mutate(name = sub("Paarhaushalte |Paare mit Kindern |Paare mit |Paare |Alleinstehende ", "", name, perl = TRUE),
-                 name = sub("Kindern", "Kinder", name))
-      }
+      
       
       vars_mwst <- paste0(input_darstellung, c("_normal", "_reduziert", "_sondersatz"))
       names_vars_mwst <- c("Normalsatz", "Reduzierter Satz", "Sondersatz")
