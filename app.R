@@ -259,7 +259,7 @@ server <- function(input, output, session) {
       uebersicht_df_selected <- uebersicht_df_selected %>%
         mutate(name = sub("(*UCP)^.*?([0-9]+(?:\\s[0-9]+)*(?:\\s*[-\\x{2013}\\x{2014}]\\s*[0-9]+(?:\\s[0-9]+)*)?)$",
                           "\\1", name, perl = TRUE))
-    } else{
+    } else if (!grepl("Haushaltstype", input$kategorie)){
       uebersicht_df_selected <- uebersicht_df_selected %>%
         mutate(name = sub("Paarhaushalte |Paare mit Kindern |Paare mit |Paare |Alleinstehende ", "", name, perl = TRUE),
                name = sub("Kindern", "Kinder", name))
