@@ -55,7 +55,7 @@ saveRDS(Konsumausgaben_MWST_Klassifikation_selected, Konsumausgaben_MWST_Klassif
     Konsumausgaben_MWST_Klassifikation_selected <<- readRDS(Konsumausgaben_MWST_Klassifikation_selected_filename)
 }
 
-if (file.exists(haushaltsbudget_filename)) { 
+if (!file.exists(haushaltsbudget_filename)) { 
   bfs_download_asset(
     number_bfs = "je-d-20.02.01.02_2022-24",
     destfile = haushaltsbudget_filename
