@@ -1,7 +1,7 @@
 
-rm(list = ls())
-options(scipen=999)
-gc(verbose = T)
+# rm(list = ls())
+# options(scipen=999)
+# gc(verbose = T)
 
 # #Installing packages and loading them
 # packages <- c("shiny", "bslib", "BFS", "tidyverse", "readxl", "ggiraph")
@@ -9,7 +9,7 @@ gc(verbose = T)
 # if(length(to_install) > 0) install.packages(to_install)
 # for (i in packages){library(i, character.only = TRUE)}
 
-setwd(dirname(rstudioapi::getSourceEditorContext()$path))
+#setwd(dirname(rstudioapi::getSourceEditorContext()$path))
 
 source("Änderung Mehrwertsteuer.R")
 
