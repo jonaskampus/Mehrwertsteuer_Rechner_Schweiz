@@ -1,1 +1,1 @@
-# Mehrwertsteuer_Rechner_Schweiz
+# Mehrwertsteuerrechner Schweiz
