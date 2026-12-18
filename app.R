@@ -13,7 +13,7 @@ for (i in packages){library(i, character.only = TRUE)}
 
 source("Aenderung Mehrwertsteuer.R")
 
-szenario_auswahl <- "Finanzierung Armee (Ständerat)"
+szenario_auswahl <- "Finanzierung Armee (Parlament)"
 
 plot_typ = "standard"
 

@@ -6,7 +6,7 @@ Konsumausgaben_MWST_Klassifikation_selected_filename = "Konsumausgaben_MWST_Klas
 ausgaben_df_filename = "ausgaben_df.RDS"
 hh_typ_filename = "hh_typ.RDS"
 
-mwst_satz_kat <- data.frame(Szenario = c("Aktuell", "Finanzierung Armee (Bundesrat)", "Finanzierung Armee (Ständerat)", "Finanzierung 13. AHV-Rente"),
+mwst_satz_kat <- data.frame(Szenario = c("Aktuell", "Finanzierung Armee (Bundesrat)", "Finanzierung Armee (Parlament)", "Finanzierung 13. AHV-Rente"),
                             Normal = c(8.1, 8.3, 8.6, 8.5), 
                             Reduziert = 2.6, 
                             Sondersatz = c(3.8, 3.9, 4.1, 4.0), 
