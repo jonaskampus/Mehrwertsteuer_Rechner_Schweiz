@@ -13,7 +13,7 @@ for (i in packages){library(i, character.only = TRUE)}
 
 source("Aenderung Mehrwertsteuer.R")
 
-szenario_auswahl <- "Finanzierung Armee (Bundesrat)"
+szenario_auswahl <- "Finanzierung Armee (Ständerat)"
 
 plot_typ = "standard"
 
@@ -33,7 +33,6 @@ cols_mwst = gg_color_hue(5)
 # Define UI
 
 ui <- page_sidebar(
-  titlePanel("Mehrwertsteuerrechner Schweiz"),
   tags$head(
     tags$style(HTML("
       /* Sidebar padding */
@@ -77,8 +76,17 @@ ui <- page_sidebar(
       .sidebar .irs {
         font-size: 10px;
       }
+      
+      #info_btn {
+        position: fixed;
+        top: 8px;
+        right: 16px;
+        z-index: 2000;
+      }
     "))
-  ),
+  ), title = div("Rechner Mehrwertsteuer Schweiz", 
+                 actionButton("info_btn", NULL, icon = icon("circle-info"),
+                              class = "btn-sm float-end")),
   
   
   
@@ -97,7 +105,7 @@ ui <- page_sidebar(
               min = 0, max = 10, value = mwst_satz_kat[mwst_satz_kat$Szenario ==szenario_auswahl, "Sondersatz"], step = 0.1),
   selectInput(inputId = "kategorie",
               label = "Kategorie",
-              choices = c("Alle Haushaltskategorien", unique(uebersicht_df$kategorie)),
+              choices = c(unique(uebersicht_df$kategorie)),
               selected = "Einkommensklasse",
               selectize = FALSE),
   selectInput(inputId = "darstellung",
@@ -123,6 +131,71 @@ ui <- page_sidebar(
 # Define server
 
 server <- function(input, output, session) {
+  
+  observeEvent(input$info_btn, {
+    showModal(modalDialog(
+      title = "Information",
+      tagList(
+        h5("Szenarien"),
+        p("Die Szenarien zur Erhöhung der Mehrwertsteuer basieren auf folgenden Quellen (alle Vorschläge wurden abgelehnt):"),
+        tags$ul(
+          tags$li(strong("Aktuell"), ": ", tags$a(href = "https://www.fedlex.admin.ch/eli/cc/1999/404/de#a130",
+                                      "Art. 130 der Bundesverfassung",
+                                      target = "_blank",
+                                      rel = "noopener noreferrer")),
+          tags$li(strong("Finanzierung Armee (Bundesrat)"), ": ", tags$a(href = "https://www.fedlex.admin.ch/eli/fga/2026/2354/de",
+                                                             "Botschaft über die Finanzierung von Rüstungsausgaben der Armee durch eine Erhöhung der Mehrwertsteuer und die Schaffung eines Rüstungsfonds (BBl 2026 2354)",
+                                                             target = "_blank",
+                                                             rel = "noopener noreferrer")),
+          tags$li(strong("Finanzierung Armee (Parlament)"), ": ", tags$a(href = "https://www.parlament.ch/centers/eparl/curia/2026/20260051/Schlussabstimmungstext%201%20SN%20D.pdf",
+                                                             "Bundesbeschluss über die Finanzierung von Rüstungsausgaben der Armee durch eine Erhöhung der Mehrwertsteuer (Vorschlag Schlussabstimmung)",
+                                                             target = "_blank",
+                                                             rel = "noopener noreferrer")),
+          tags$li(strong("Finanzierung 13. AHV-Rente"), ": ", tags$a(href = "https://www.fedlex.admin.ch/eli/fga/2026/2354/de",
+                                                         "Bundesbeschluss über die Zusatzfinanzierung der AHV durch eine Erhöhung der Mehrwertsteuer (BBl 2026 1757)",
+                                                         target = "_blank",
+                                                         rel = "noopener noreferrer"))
+        ),
+        h5("Quellen"),
+        p("Der Mehrwertsteuerrechner basiert auf",
+          tags$a(href = "https://statistik.admin.ch/de/asset/36826354",
+               "Daten der Haushaltsbudgeterhebung (HABE) des Bundesamts für Statistik (BFS) der Jahre 2022-2024",
+               target = "_blank",
+               rel = "noopener noreferrer"),
+          "."),
+        p("Die Zuordnung der einzelnen Ausgabekategorien basiert auf dem ",
+          tags$a(href = "https://www.fedlex.admin.ch/eli/cc/2009/615/de",
+                 "Mehrwertsteuergesetz (MWSTG)",
+                 target = "_blank",
+                 rel = "noopener noreferrer")," und der ", 
+            tags$a(href = "https://www.fedlex.admin.ch/eli/cc/2009/828/de",
+                   "Mehrwertsteuerverordnung (MWSTV)",
+                   target = "_blank",
+                   rel = "noopener noreferrer"),". Die Zuordnung erfolgte zuerst durch Anwendung von Claude Sonnet 5.5 und wurde danach noch manuell editiert. Die tatsächliche Besteuerung kann daher von der hier angewendeten Zuordnung abweichen."),
+        h5("Code"),
+        p("Der Code kann auf ",
+          tags$a(href = "https://github.com/jonaskampus/Mehrwertsteuer_Rechner_Schweiz",
+                 "Github",
+                 target = "_blank",
+                 rel = "noopener noreferrer"),
+          " eingesehen, kopiert und bearbeitet werden. Texte und Grafiken sind lizenziert unter der ",
+  tags$a(href = "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de",
+         "Creative Commons Namensnennung-Nicht kommerziell-Share Alike 4.0 International Lizenz (CC BY-NC-SA 4.0)",
+         target = "_blank",
+         rel = "noopener noreferrer"),
+  "."),
+  h5("Kontakt"),
+  p("Der Rechner wird von Jonas Kampus betrieben. Feedback und Fehlermeldungen nehme ich gerne ", 
+    tags$a(href = "https://github.com/jonaskampus/Mehrwertsteuer_Rechner_Schweiz/issues/new",
+          "auf Github",
+          target = "_blank",
+          rel = "noopener noreferrer")," entgegen.")
+      ),
+      easyClose = TRUE,   # close by clicking outside or pressing Esc
+      footer = modalButton("Close"),
+      size = "m"          # "s", "m", "l", or "xl"
+    ))
+  })
   
   observeEvent(input$szenario, {
     
@@ -193,7 +266,7 @@ server <- function(input, output, session) {
       updateSelectInput(
         session,
         "kategorie",
-        choices = c("Alle Haushaltskategorien", unique((uebersicht_df())$kategorie)),
+        choices = c(unique((uebersicht_df())$kategorie)),
         selected = input$kategorie
         )
     }

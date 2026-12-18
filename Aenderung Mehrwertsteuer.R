@@ -6,10 +6,10 @@ Konsumausgaben_MWST_Klassifikation_selected_filename = "Konsumausgaben_MWST_Klas
 ausgaben_df_filename = "ausgaben_df.RDS"
 hh_typ_filename = "hh_typ.RDS"
 
-mwst_satz_kat <- data.frame(Szenario = c("Aktuell", "Finanzierung Armee (Ständerat)", "Finanzierung Armee (Bundesrat)", "Finanzierung 13. AHV-Rente"),
+mwst_satz_kat <- data.frame(Szenario = c("Aktuell", "Finanzierung Armee (Bundesrat)", "Finanzierung Armee (Ständerat)", "Finanzierung 13. AHV-Rente"),
                             Normal = c(8.1, 8.3, 8.6, 8.5), 
                             Reduziert = 2.6, 
-                            Sondersatz = c(3.8, 3.9, 4.3, 4.0), 
+                            Sondersatz = c(3.8, 3.9, 4.1, 4.0), 
                             Nichtsteuerbar = 0, 
                             Ausgenommen = 0)
 
@@ -275,7 +275,7 @@ aenderung_satz <- function(Normal=mwst_satz_kat[mwst_satz_kat$Szenario == "Aktue
                          aenderungen_anteil_einkommen_reduziert = aenderungen_ausgaben_reduziert/bruttoeinkommen * 100,
                          aenderungen_anteil_einkommen_sondersatz = aenderungen_ausgaben_sondersatz/bruttoeinkommen * 100,
                          ausgaben_anteil = ausgaben_total/konsumausgaben * 100,
-                         ausgaben_anteil_normal = ausgaben_total/konsumausgaben * 100,
+                         ausgaben_anteil_normal = ausgaben_total_normal/konsumausgaben * 100,
                          ausgaben_anteil_reduziert = ausgaben_total_reduziert/konsumausgaben * 100,
                          ausgaben_anteil_sondersatz = ausgaben_total_sondersatz/konsumausgaben * 100,
                          anteil_einkommen_ausgaben_total = ausgaben_total/bruttoeinkommen *100,
