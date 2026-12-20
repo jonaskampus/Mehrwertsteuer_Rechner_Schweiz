@@ -1,10 +1,6 @@
 
-# rm(list = ls())
-# options(scipen=999)
-# gc(verbose = T)
-# 
 # #Installing packages and loading them
-packages <- c("shiny", "bslib", "BFS", "tidyverse", "readxl", "ggiraph")
+packages <- c("shiny", "bslib", "BFS", "tidyverse", "readxl", "ggiraph", "viridis")
 # to_install <- packages[!(packages %in% installed.packages()[,"Package"])]
 # if(length(to_install) > 0) install.packages(to_install)
 for (i in packages){library(i, character.only = TRUE)}
@@ -22,12 +18,8 @@ uebersicht_df <- aenderung_satz(Normal=mwst_satz_kat[mwst_satz_kat$Szenario == s
                                 Reduziert=mwst_satz_kat[mwst_satz_kat$Szenario == szenario_auswahl, "Reduziert"], 
                                 Sondersatz=mwst_satz_kat[mwst_satz_kat$Szenario == szenario_auswahl, "Sondersatz"])
 
-gg_color_hue <- function(n) {
-  hues = seq(15, 375, length = n + 1)
-  hcl(h = hues, l = 65, c = 100)[1:n]
-}
 
-cols_mwst = gg_color_hue(5)
+cols_mwst = viridis_pal(option = "plasma")(5)
 
 
 # Define UI
@@ -192,7 +184,7 @@ server <- function(input, output, session) {
           rel = "noopener noreferrer")," entgegen.")
       ),
       easyClose = TRUE,   # close by clicking outside or pressing Esc
-      footer = modalButton("Close"),
+      footer = modalButton("Schliessen"),
       size = "m"          # "s", "m", "l", or "xl"
     ))
   })
@@ -398,8 +390,8 @@ server <- function(input, output, session) {
     } else if (plot_typ == "Vergleich Steuern") {
       plot <- uebersicht_df_selected %>%
         select(name, bruttoeinkommen, rel_steuern_total, rel_bundessteuer, rel_kant_steuern, rel_mwst_steuer) %>%
-        mutate(name = sub("(*UCP)^.*?([0-9]+(?:\\s[0-9]+)*(?:\\s*[-\\x{2013}\\x{2014}]\\s*[0-9]+(?:\\s[0-9]+)*)?)$",
-                          "\\1", name, perl = TRUE)) %>%
+        # mutate(name = sub("(*UCP)^.*?([0-9]+(?:\\s[0-9]+)*(?:\\s*[-\\x{2013}\\x{2014}]\\s*[0-9]+(?:\\s[0-9]+)*)?)$",
+        #                   "\\1", name, perl = TRUE)) %>%
       pivot_longer(cols = c(rel_steuern_total, rel_bundessteuer, rel_kant_steuern, rel_mwst_steuer),
                    names_to = "steuerart",
                    values_to = "wert") %>%
