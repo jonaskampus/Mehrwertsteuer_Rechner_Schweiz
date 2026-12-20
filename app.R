@@ -1,6 +1,6 @@
 
 # #Installing packages and loading them
-packages <- c("shiny", "bslib", "BFS", "tidyverse", "readxl", "ggiraph", "viridis")
+packages <- c("shiny", "bslib", "BFS", "tidyverse", "readxl", "ggiraph")
 # to_install <- packages[!(packages %in% installed.packages()[,"Package"])]
 # if(length(to_install) > 0) install.packages(to_install)
 for (i in packages){library(i, character.only = TRUE)}
@@ -19,7 +19,7 @@ uebersicht_df <- aenderung_satz(Normal=mwst_satz_kat[mwst_satz_kat$Szenario == s
                                 Sondersatz=mwst_satz_kat[mwst_satz_kat$Szenario == szenario_auswahl, "Sondersatz"])
 
 
-cols_mwst = viridis_pal(option = "plasma")(5)
+cols_mwst = viridisLite::plasma(5)
 
 
 # Define UI
